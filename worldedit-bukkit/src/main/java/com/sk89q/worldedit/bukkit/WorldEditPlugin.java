@@ -692,6 +692,16 @@ public class WorldEditPlugin extends JavaPlugin {
         return adapter.value().orElse(null);
     }
 
+    /**
+     * Returns if this plugin is enabling Folia-specific code.
+     * Mirrors upstream WorldEdit's API, which WorldGuard 7.0.21+ calls to detect Folia.
+     *
+     * @return whether to enable Folia-specific code
+     */
+    public boolean isFolia() {
+        return FoliaUtil.isFoliaServer();
+    }
+
     private class WorldInitListener implements Listener {
 
         private boolean loaded = false;
