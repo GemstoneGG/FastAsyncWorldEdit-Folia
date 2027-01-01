@@ -12,7 +12,7 @@ plugins {
 
 apply(from = "gradle/translations.gradle.kts")
 
-val rootVersion: String = (extra.properties["rootVersion"] as? String) ?: "2.16.4"
+val rootVersion: String = (extra.properties["rootVersion"] as? String) ?: "2.17.1"
 val snapshot: String = (extra.properties["snapshot"] as? String) ?: "SNAPSHOT"
 var revision: String = (extra.properties["revision"] as? String) ?: ""
 var buildNumber: String = (extra.properties["buildNumber"] as? String) ?: ""
