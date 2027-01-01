@@ -368,19 +368,24 @@ public final class PaperweightFaweAdapter extends FaweAdapter<net.minecraft.nbt.
         Entity mcEntity = craftEntity.getHandle();
 
         String id = getEntityId(mcEntity);
-        EntityType type = com.sk89q.worldedit.world.entity.EntityTypes.get(id);
-        Supplier<LinCompoundTag> saveTag = () -> {
-            final net.minecraft.nbt.CompoundTag minecraftTag = new net.minecraft.nbt.CompoundTag();
-            if (!readEntityIntoTag(mcEntity, minecraftTag)) {
-                return null;
-            }
-            //add Id for AbstractChangeSet to work
-            final LinCompoundTag tag = (LinCompoundTag) toNativeLin(minecraftTag);
-            final Map<String, LinTag<?>> tags = NbtUtils.getLinCompoundTagValues(tag);
-            tags.put("Id", LinStringTag.of(id));
-            return LinCompoundTag.of(tags);
-        };
-        return new LazyBaseEntity(type, saveTag);
+
+        if (id != null) {
+            EntityType type = com.sk89q.worldedit.world.entity.EntityTypes.get(id);
+            Supplier<LinCompoundTag> saveTag = () -> {
+                final net.minecraft.nbt.CompoundTag minecraftTag = new net.minecraft.nbt.CompoundTag();
+                if (!readEntityIntoTag(mcEntity, minecraftTag)) {
+                    return null;
+                }
+                //add Id for AbstractChangeSet to work
+                final LinCompoundTag tag = (LinCompoundTag) toNativeLin(minecraftTag);
+                final Map<String, LinTag<?>> tags = NbtUtils.getLinCompoundTagValues(tag);
+                tags.put("Id", LinStringTag.of(id));
+                return LinCompoundTag.of(tags);
+            };
+            return new LazyBaseEntity(type, saveTag);
+        } else {
+            return null;
+        }
     }
 
     @Override
