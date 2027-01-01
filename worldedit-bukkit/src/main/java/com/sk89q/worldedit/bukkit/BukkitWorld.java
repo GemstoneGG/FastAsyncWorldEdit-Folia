@@ -210,7 +210,8 @@ public class BukkitWorld extends AbstractWorld {
     public int removeEntities(final Region region) {
         List<com.sk89q.worldedit.entity.Entity> entities = getEntities(region);
         return syncRegion(region.getMinimumPoint(), () -> entities.stream()
-                .mapToInt(entity -> entity.remove() ? 1 : 0).sum());
+                .mapToInt(entity -> entity.remove() ? 1 : 0).sum()
+        );
     }
 
     //FAWE: createEntity was moved to IChunkExtent to prevent issues with Async Entity Add.

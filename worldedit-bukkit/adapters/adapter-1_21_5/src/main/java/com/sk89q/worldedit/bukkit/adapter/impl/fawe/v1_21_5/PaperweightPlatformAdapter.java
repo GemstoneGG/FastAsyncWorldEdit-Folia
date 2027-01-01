@@ -241,17 +241,17 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
         }
         if (PaperSupport.isPaper()) {
             CompletableFuture<LevelChunk> future = serverLevel
-                    .getWorld()
-                    .getChunkAtAsync(chunkX, chunkZ, true, true)
-                    .thenApply(chunk -> {
-                        addTicket(serverLevel, chunkX, chunkZ);
-                        try {
-                            return toLevelChunk(chunk);
-                        } catch (Throwable e) {
-                            LOGGER.error("Could not asynchronously load chunk at {},{}", chunkX, chunkZ, e);
-                            return null;
-                        }
-                    });
+                .getWorld()
+                .getChunkAtAsync(chunkX, chunkZ, true, true)
+                .thenApply(chunk -> {
+                    addTicket(serverLevel, chunkX, chunkZ);
+                    try {
+                        return toLevelChunk(chunk);
+                    } catch (Throwable e) {
+                        LOGGER.error("Could not asynchronously load chunk at {},{}", chunkX, chunkZ, e);
+                        return null;
+                    }
+                });
             try {
                 if (!future.isCompletedExceptionally() || (future.isDone() && future.get() != null)) {
                     return future;
@@ -260,10 +260,10 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
                 LOGGER.error("Asynchronous chunk load at {},{} exceptionally completed immediately", chunkX, chunkZ, t);
             } catch (InterruptedException | ExecutionException e) {
                 LOGGER.error(
-                        "Unexpected error when getting completed future at chunk {},{}. Returning to default.",
-                        chunkX,
-                        chunkZ,
-                        e
+                    "Unexpected error when getting completed future at chunk {},{}. Returning to default.",
+                    chunkX,
+                    chunkZ,
+                    e
                 );
             }
         }
@@ -704,8 +704,8 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
     static List<Entity> getEntities(LevelChunk chunk) {
         if (PaperSupport.isPaper()) {
             return Optional.ofNullable(chunk.level
-                    .moonrise$getEntityLookup()
-                    .getChunk(chunk.locX, chunk.locZ)).map(ChunkEntitySlices::getAllEntities).orElse(Collections.emptyList());
+                .moonrise$getEntityLookup()
+                .getChunk(chunk.locX, chunk.locZ)).map(ChunkEntitySlices::getAllEntities).orElse(Collections.emptyList());
         }
         try {
             return getEntitySectionManager(chunk.level).getEntities(chunk.getPos());

@@ -381,7 +381,6 @@ public final class PaperweightFaweAdapter extends FaweAdapter<net.minecraft.nbt.
             return LinCompoundTag.of(tags);
         };
         return new LazyBaseEntity(type, saveTag);
-
     }
 
     @Override

@@ -126,9 +126,9 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
 
             //noinspection JavaLangInvokeHandleSignature - signature differs between Paper and Spigot
             palettedContainerUnpackSpigot = PaperSupport.isPaper() ? null : lookup.findStatic(
-                    PalettedContainer.class,
-                    "unpack",
-                    MethodType.methodType(DataResult.class, Strategy.class, PalettedContainerRO.PackedData.class)
+                PalettedContainer.class,
+                "unpack",
+                MethodType.methodType(DataResult.class, Strategy.class, PalettedContainerRO.PackedData.class)
             );
 
             fieldTickingFluidCount = LevelChunkSection.class.getDeclaredField("tickingFluidCount");
@@ -248,17 +248,17 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
         }
         if (PaperSupport.isPaper()) {
             CompletableFuture<LevelChunk> future = serverLevel
-                    .getWorld()
-                    .getChunkAtAsync(chunkX, chunkZ, true, true)
-                    .thenApply(chunk -> {
-                        addTicket(serverLevel, chunkX, chunkZ);
-                        try {
-                            return toLevelChunk(chunk);
-                        } catch (Throwable e) {
-                            LOGGER.error("Could not asynchronously load chunk at {},{}", chunkX, chunkZ, e);
-                            return null;
-                        }
-                    });
+                .getWorld()
+                .getChunkAtAsync(chunkX, chunkZ, true, true)
+                .thenApply(chunk -> {
+                    addTicket(serverLevel, chunkX, chunkZ);
+                    try {
+                        return toLevelChunk(chunk);
+                    } catch (Throwable e) {
+                        LOGGER.error("Could not asynchronously load chunk at {},{}", chunkX, chunkZ, e);
+                        return null;
+                    }
+                });
             try {
                 if (!future.isCompletedExceptionally() || (future.isDone() && future.get() != null)) {
                     return future;
@@ -267,10 +267,10 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
                 LOGGER.error("Asynchronous chunk load at {},{} exceptionally completed immediately", chunkX, chunkZ, t);
             } catch (InterruptedException | ExecutionException e) {
                 LOGGER.error(
-                        "Unexpected error when getting completed future at chunk {},{}. Returning to default.",
-                        chunkX,
-                        chunkZ,
-                        e
+                    "Unexpected error when getting completed future at chunk {},{}. Returning to default.",
+                    chunkX,
+                    chunkZ,
+                    e
                 );
             }
         }
@@ -509,7 +509,7 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
             } else {
                 //noinspection unchecked
                 result = (DataResult<PalettedContainer<net.minecraft.world.level.block.state.BlockState>>)
-                        palettedContainerUnpackSpigot.invokeExact(strategy, packedData);
+                    palettedContainerUnpackSpigot.invokeExact(strategy, packedData);
             }
             if (biomes == null) {
                 biomes = PalettedContainerFactory.create(registryAccess).createForBiomes();
@@ -591,7 +591,7 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
             try {
                 //noinspection unchecked
                 result = (DataResult<PalettedContainer<Holder<Biome>>>)
-                        palettedContainerUnpackSpigot.invokeExact(strategy, packedData);
+                    palettedContainerUnpackSpigot.invokeExact(strategy, packedData);
             } catch (Throwable e) {
                 throw new RuntimeException("Failed to create biome palette for Spigot", e);
             }
@@ -654,8 +654,8 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
     static List<Entity> getEntities(LevelChunk chunk) {
         if (PaperSupport.isPaper()) {
             return Optional.ofNullable(chunk.getLevel()
-                    .moonrise$getEntityLookup()
-                    .getChunk(chunk.locX, chunk.locZ)).map(ChunkEntitySlices::getAllEntities).orElse(Collections.emptyList());
+                .moonrise$getEntityLookup()
+                .getChunk(chunk.locX, chunk.locZ)).map(ChunkEntitySlices::getAllEntities).orElse(Collections.emptyList());
         }
         try {
             //noinspection unchecked
